@@ -1,0 +1,65 @@
+
+# ========================================
+# CORALSCAN AI - GITIGNORE
+# ========================================
+
+# Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Gradle
+.gradle/
+**/build/
+.gradle-cache/
+
+# Local configuration
+local.properties
+**/local.properties
+
+# Android build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Native build files
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Signing keys and secrets
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python and machine learning
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Raw datasets
+/dataset/
+/datasets/
+/data/raw/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
