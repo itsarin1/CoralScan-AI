@@ -63,3 +63,6 @@ venv/
 *.tmp
 *.bak
 *.swp
+
+.kotlin/
+output-metadata.json
