@@ -1,4 +1,4 @@
-# CoralScan AI 🌊
+# CoralScan AI
 
 **Offline-first coral bleaching image classification for Android.**
 
