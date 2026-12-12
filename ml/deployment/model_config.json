@@ -1,0 +1,47 @@
+{
+  "model_name": "CoralScan AI",
+  "version": "3.0-candidate",
+  "architecture": "ResNet50",
+  "model_file": "coralscan_v3.tflite",
+  "quantization": "FP16",
+  "input": {
+    "width": 224,
+    "height": 224,
+    "channels": 3,
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "float32",
+    "color_format": "RGB",
+    "pixel_range": [
+      0,
+      255
+    ],
+    "resize_method": "bilinear",
+    "preprocessing_embedded": true
+  },
+  "output": {
+    "shape": [
+      1,
+      4
+    ],
+    "dtype": "float32",
+    "activation": "softmax",
+    "labels": [
+      "Dead",
+      "Bleached",
+      "Healthy",
+      "Non-Coral"
+    ]
+  },
+  "classification": {
+    "confidence_threshold": 0.73,
+    "non_coral_index": 3,
+    "uncertain_label": "Uncertain",
+    "reject_low_confidence": true
+  },
+  "sha256": "5a4dcbc8a1056e3bb1fa1af68c36bf859aa20774b1c284d40679f2e4e639ee92"
+}

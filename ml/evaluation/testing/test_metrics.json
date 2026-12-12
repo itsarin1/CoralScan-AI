@@ -1,0 +1,11 @@
+{
+  "threshold": 0.73,
+  "coverage": 0.8982248520710059,
+  "accepted_accuracy": 0.9108476064997804,
+  "overall_correct_rate": 0.8181459566074951,
+  "false_acceptance_rate": 0.0,
+  "false_rejection_rate": 0.004728132387706856,
+  "raw_accuracy": 0.8788954635108481,
+  "macro_f1": 0.8532578761818889,
+  "keras_tflite_agreement": 1.0
+}

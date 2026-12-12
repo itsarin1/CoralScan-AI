@@ -1,0 +1,7 @@
+*.zip
+*.keras
+*.h5
+*.tflite
+*.pkl
+.ipynb_checkpoints/
+__pycache__/
