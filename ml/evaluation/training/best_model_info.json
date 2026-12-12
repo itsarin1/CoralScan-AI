@@ -1,0 +1,7 @@
+{
+  "model": "ResNet50",
+  "phase": "finetuned",
+  "path": "ResNet50_finetuned.keras",
+  "val_accuracy": 0.8615641990798829,
+  "val_macro_f1": 0.8239552538761221
+}

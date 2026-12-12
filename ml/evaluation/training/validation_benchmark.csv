@@ -1,0 +1,7 @@
+model,phase,path,val_accuracy,val_macro_f1
+ResNet50,finetuned,ResNet50_finetuned.keras,0.8615641990798829,0.8239552538761221
+EfficientNetV2B0,finetuned,EfficientNetV2B0_finetuned.keras,0.850271852781263,0.8097503798160804
+MobileNetV3Large,finetuned,MobileNetV3Large_finetuned.keras,0.8519447929736512,0.8076814513256554
+EfficientNetV2B0,head,EfficientNetV2B0_head.keras,0.8251777498954412,0.7774163859652715
+ResNet50,head,ResNet50_head.keras,0.8155583437892095,0.7727787291225741
+MobileNetV3Large,head,MobileNetV3Large_head.keras,0.8184859891258888,0.7701273046543246
