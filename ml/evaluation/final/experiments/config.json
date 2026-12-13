@@ -1,0 +1,22 @@
+{
+  "project": "CoralScan AI",
+  "architecture_constraint": "CNN_ONLY",
+  "baseline": "V4_EfficientNetV2B0",
+  "experiments": [
+    "V43_OptimizedCNN",
+    "V6_HierarchicalCNN"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "batch_size": 64,
+  "gpu_replicas": 2,
+  "v43_epochs": 8,
+  "v6_head_epochs": 3,
+  "v6_finetune_epochs": 6,
+  "learning_rate": 5e-06,
+  "early_stopping_patience": 3,
+  "selection_metric": "validation_macro_f1",
+  "seed": 42
+}

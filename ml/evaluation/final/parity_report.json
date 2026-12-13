@@ -1,0 +1,43 @@
+{
+  "samples": 140,
+  "reference_test_samples": 100,
+  "external_diagnostic_samples": 40,
+  "raw_prediction_agreement": 1.0,
+  "frozen_policy_agreement": 1.0,
+  "probability_mae": 0.00045310427534864803,
+  "accuracy_change_pp": 0.0,
+  "keras_metrics": {
+    "threshold": 0.42,
+    "coverage": 0.9785714285714285,
+    "overall_accuracy": 0.8214285714285714,
+    "accepted_accuracy": 0.8394160583941606,
+    "macro_f1": 0.8378163453797942,
+    "coral_accuracy": 0.8,
+    "noncoral_far": 0.08571428571428572,
+    "uncertain_count": 3,
+    "wrong_accepted": 22,
+    "recall_Dead": 0.7428571428571429,
+    "recall_Bleached": 0.7714285714285715,
+    "recall_Healthy": 0.8857142857142857,
+    "recall_Non-Coral": 0.8857142857142857
+  },
+  "tflite_metrics": {
+    "threshold": 0.42,
+    "coverage": 0.9785714285714285,
+    "overall_accuracy": 0.8214285714285714,
+    "accepted_accuracy": 0.8394160583941606,
+    "macro_f1": 0.8378163453797942,
+    "coral_accuracy": 0.8,
+    "noncoral_far": 0.08571428571428572,
+    "uncertain_count": 3,
+    "wrong_accepted": 22,
+    "recall_Dead": 0.7428571428571429,
+    "recall_Bleached": 0.7714285714285715,
+    "recall_Healthy": 0.8857142857142857,
+    "recall_Non-Coral": 0.8857142857142857
+  },
+  "median_cpu_inference_ms": 11.991849999958504,
+  "runtime": "Kaggle CPU, 2 threads",
+  "android_device_tested": false,
+  "parity_pass": true
+}

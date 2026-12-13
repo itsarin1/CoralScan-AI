@@ -73,3 +73,73 @@ Photos and history are intended to remain on the device. Do not commit personal 
 
 ## License
 License pending team approval. Dataset and third-party assets retain their original licensing terms.
+
+<!-- CORALSCAN_FINAL_ML_START -->
+
+## Final Machine Learning Model
+
+CoralScan AI uses EfficientNetV2B0 V4, a Convolutional Neural
+Network (CNN), for offline coral condition classification
+on Android.
+
+### Classification Classes
+
+- Dead
+- Bleached
+- Healthy
+- Non-Coral
+
+Low-confidence predictions are rejected as Uncertain.
+
+### Model Specifications
+
+| Specification | Value |
+|---|---|
+| Architecture | EfficientNetV2B0 V4 |
+| Model format | TensorFlow Lite |
+| Quantization | FP16 weights |
+| Input resolution | 224 x 224 RGB |
+| Input data type | Float32 |
+| Input pixel range | 0-255 |
+| Model size | 11.63 MiB |
+| Temperature | 0.9830675192762601 |
+| Confidence threshold | 0.42 |
+| Inference | On-device using LiteRT |
+
+### Evaluation Results
+
+| Metric | Result |
+|---|---:|
+| Final dataset | 18,292 images |
+| Training | 13,219 images |
+| Validation | 1,627 images |
+| Calibration | 911 images |
+| Reference test | 2,535 images |
+| Validation accuracy | 85.00% |
+| Reference test accuracy | 87.34% |
+| Reference test Macro F1 | 84.65% |
+| External diagnostic accuracy | 76.06% |
+| Coralscapes external accuracy | 57.67% |
+| Keras-TFLite prediction agreement | 100% (140 images) |
+
+The application is an academic prototype. External
+generalization remains limited. Successful Android
+compilation does not establish field reliability.
+
+### Machine Learning Documentation
+
+- [ML Development Guide](ml/README.md)
+- [Dataset Documentation](ml/DATASET.md)
+- [Final Model Card](ml/MODEL_CARD.md)
+- [Experiment History](ml/EXPERIMENT_HISTORY.md)
+- [Research Notebooks](ml/notebooks/)
+- [Final Evaluation](ml/evaluation/final/)
+- [Android Deployment](ml/deployment/README.md)
+- [Research References](ml/references/README.md)
+
+### Research Sources
+
+- [Original Dataset](https://bit.ly/ThreeFoldsGemastik)
+- [Algorithm References](https://drive.google.com/drive/folders/1j3ec0-z-qezyefkjJN1KHCSA3nniGbpv?usp=sharing)
+
+<!-- CORALSCAN_FINAL_ML_END -->
