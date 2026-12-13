@@ -11,7 +11,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -32,6 +32,11 @@ import com.coralscan.ai.ui.scan.CameraScreen
 import com.coralscan.ai.ui.splash.SplashScreen
 import com.coralscan.ai.ui.theme.CoralScanAITheme
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
+import android.util.Log
+import com.coralscan.ai.ml.CoralClassifier
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,9 +55,8 @@ class MainActivity : ComponentActivity() {
                 var photo by rememberSaveable { mutableStateOf<Uri?>(null) }
                 var analyzing by rememberSaveable { mutableStateOf(false) }
 
-                // SEMENTARA: indeks hasil dummy. Nanti diganti hasil model LiteRT.
-                var resultIndex by rememberSaveable { mutableStateOf<Int?>(null) }
-                var dummyCounter by rememberSaveable { mutableIntStateOf(0) }
+                // Hasil inferensi CNN EfficientNetV2B0.
+                var realResult by remember { mutableStateOf<ClassificationResult?>(null) }
 
                 // True bila hasil yang sedang tampil sudah disimpan ke riwayat.
                 var resultSaved by rememberSaveable { mutableStateOf(false) }
@@ -79,25 +83,93 @@ class MainActivity : ComponentActivity() {
                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                     )
                 }
+                LaunchedEffect(photo, analyzing, showSplash) {
+
+                    val uri = photo
+
+                    if (uri != null && analyzing && !showSplash) {
+
+                        try {
+
+                            val prediction = withContext(
+                                Dispatchers.Default
+                            ) {
+                                CoralClassifier(
+                                    applicationContext
+                                ).use {
+                                    it.classify(uri)
+                                }
+                            }
+
+                            Log.d(
+                                "CoralScanML",
+                                "Label=${prediction.result.label}; " +
+                                    "confidence=${prediction.confidence}; " +
+                                    "latency=${prediction.inferenceMs}ms; " +
+                                    "uncertain=${prediction.isUncertain}"
+                            )
+
+                            analyzing = false
+                            resultSaved = false
+
+                            if (prediction.isUncertain) {
+
+                                realResult = null
+
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Prediksi belum meyakinkan. Coba foto lain.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+
+                            } else {
+
+                                realResult = prediction.result
+                            }
+
+                        } catch (e: CancellationException) {
+
+                            throw e
+
+                        } catch (e: Exception) {
+
+                            Log.e(
+                                "CoralScanML",
+                                "Inference failed",
+                                e
+                            )
+
+                            analyzing = false
+                            realResult = null
+
+                            Toast.makeText(
+                                this@MainActivity,
+                                "Analisis gagal. Silakan coba kembali.",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
+                }
+
                 val currentPhoto = photo
-                val currentResultIndex = resultIndex
+                val currentResult = realResult
 
                 if (showSplash) {
                     SplashScreen(onFinished = { showSplash = false })
-                } else if (currentPhoto != null && currentResultIndex != null) {
-                    val result = ClassificationResult.dummy(currentResultIndex)
+                } else if (currentPhoto != null && currentResult != null) {
+                    val result = currentResult
                     val isNonCoral = result.label == CoralClass.BUKAN_KARANG
                     ResultScreen(
                         photo = currentPhoto,
                         result = result,
                         onBack = {
-                            resultIndex = null
+                            realResult = null
                             photo = null
                         },
                         onPrimaryClick = {
                             if (isNonCoral) {
                                 // Ambil Ulang Foto
-                                resultIndex = null
+                                realResult = null
                                 photo = null
                                 showCamera = true
                             } else if (resultSaved) {
@@ -130,11 +202,11 @@ class MainActivity : ComponentActivity() {
                         onSecondaryClick = {
                             if (isNonCoral) {
                                 // Pilih Foto Lain
-                                resultIndex = null
+                                realResult = null
                                 openGallery()
                             } else {
                                 // Pindai Kembali
-                                resultIndex = null
+                                realResult = null
                                 photo = null
                                 showCamera = true
                             }
@@ -144,12 +216,7 @@ class MainActivity : ComponentActivity() {
                     AnalyzingScreen(
                         photo = currentPhoto,
                         onCancel = { analyzing = false },
-                        onFinished = {
-                            analyzing = false
-                            resultSaved = false
-                            resultIndex = dummyCounter % 4
-                            dummyCounter++
-                        }
+                        onFinished = {}
                     )
                 } else if (currentPhoto != null) {
                     PreviewScreen(

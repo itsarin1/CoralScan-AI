@@ -1,0 +1,56 @@
+{
+  "project": "CoralScan AI",
+  "selected_model": "V4",
+  "architecture": "EfficientNetV2B0 CNN",
+  "model_file": "coralscan_model.tflite",
+  "input_shape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "input_layout": "NHWC",
+  "input_dtype": "float32",
+  "input_color_order": "RGB",
+  "input_pixel_range": [
+    0,
+    255
+  ],
+  "resize_method": "bilinear",
+  "resize_antialias": false,
+  "resize_preserve_aspect_ratio": false,
+  "normalization": "embedded_in_model",
+  "external_normalization": false,
+  "output_shape": [
+    1,
+    4
+  ],
+  "output_dtype": "float32",
+  "output_type": "probabilities",
+  "labels": [
+    "Dead",
+    "Bleached",
+    "Healthy",
+    "Non-Coral"
+  ],
+  "temperature": 0.9830675192762601,
+  "confidence_threshold": 0.42,
+  "temperature_method": "softmax(log(clipped_probabilities) / temperature)",
+  "uncertain_label": "Uncertain",
+  "quantization": "FP16_WEIGHTS",
+  "model_sha256": "0130496a3dffac22432a64564d8122cbad0ecdbf2805e4ba8ed8b24da2313313",
+  "model_size_bytes": 12192500,
+  "deployment_scope": "academic_prototype",
+  "field_reliability_established": false,
+  "independent_external_test_complete": false,
+  "external_quality_gates": {
+    "raw_accuracy": false,
+    "raw_macro_f1": false,
+    "coverage": true,
+    "dead_recall": false,
+    "bleached_recall": false,
+    "healthy_recall": true,
+    "noncoral_far": false
+  },
+  "tflite_parity_pass": true
+}
