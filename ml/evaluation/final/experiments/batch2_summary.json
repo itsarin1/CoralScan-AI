@@ -1,0 +1,78 @@
+{
+  "architecture_constraint": "CNN_ONLY",
+  "models_compared": 3,
+  "training_images": 13219,
+  "validation_images": 1627,
+  "v4_metrics": {
+    "accuracy": 0.8500307314074985,
+    "macro_f1": 0.8073091267831699,
+    "coral_accuracy": 0.826118855465884,
+    "noncoral_far": 0.026515151515151516,
+    "recall_Dead": 0.6975308641975309,
+    "recall_Bleached": 0.6346153846153846,
+    "recall_Healthy": 0.9011689691817216,
+    "recall_Non-Coral": 0.9734848484848485
+  },
+  "v43_metrics": {
+    "accuracy": 0.8432698217578365,
+    "macro_f1": 0.7994931610553704,
+    "coral_accuracy": 0.818048422597212,
+    "noncoral_far": 0.026515151515151516,
+    "recall_Dead": 0.6851851851851852,
+    "recall_Bleached": 0.6269230769230769,
+    "recall_Healthy": 0.8937300743889479,
+    "recall_Non-Coral": 0.9734848484848485
+  },
+  "v6_metrics": {
+    "accuracy": 0.8432698217578365,
+    "macro_f1": 0.7993737746490559,
+    "coral_accuracy": 0.818048422597212,
+    "noncoral_far": 0.026515151515151516,
+    "recall_Dead": 0.691358024691358,
+    "recall_Bleached": 0.6307692307692307,
+    "recall_Healthy": 0.8916046758767269,
+    "recall_Non-Coral": 0.9734848484848485
+  },
+  "v6_selected_phase": "head",
+  "v6_head_epochs": 3,
+  "v6_finetune_epochs": 6,
+  "v6_training_minutes": 5.324716350233333,
+  "v6_macro_f1_change_pp": -0.7935352134114004,
+  "validation_guardrails": {
+    "V4": {
+      "macro_f1_preserved": true,
+      "coral_accuracy_preserved": true,
+      "dead_recall_preserved": true,
+      "bleached_recall_preserved": true,
+      "healthy_recall_preserved": true,
+      "noncoral_far_preserved": true
+    },
+    "V4.3": {
+      "macro_f1_preserved": false,
+      "coral_accuracy_preserved": false,
+      "dead_recall_preserved": true,
+      "bleached_recall_preserved": true,
+      "healthy_recall_preserved": true,
+      "noncoral_far_preserved": true
+    },
+    "V6": {
+      "macro_f1_preserved": false,
+      "coral_accuracy_preserved": false,
+      "dead_recall_preserved": true,
+      "bleached_recall_preserved": true,
+      "healthy_recall_preserved": true,
+      "noncoral_far_preserved": true
+    }
+  },
+  "provisional_validation_candidate": "V4",
+  "candidate_checkpoint": "Kaggle artifact: EfficientNetV2B0_finetune_best.keras",
+  "v6_checkpoint_sha256": "7ba99c9d6effe38745ba356f1d6d9ad1dc272b68cfb779f32af360c1252ee294",
+  "all_training_complete": true,
+  "additional_architecture_planned": false,
+  "calibration_used": false,
+  "locked_test_used": false,
+  "external_diagnostic_used": false,
+  "final_model_selected": false,
+  "android_ready": false,
+  "recommended_next_action": "FINAL_CNN_CALIBRATION_AND_EXTERNAL_COMPARISON"
+}

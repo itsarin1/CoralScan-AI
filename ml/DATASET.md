@@ -1,31 +1,23 @@
-# Dataset notes
+# Dataset
 
-## Sources
+Original dataset: https://bit.ly/ThreeFoldsGemastik
 
-- Original class folders: Dead_corals, bleached_corals, healthy_corals and Non-Coral. The underlying source/license documentation must be checked with the team before redistribution.
-- Additional underwater hard negatives: Seatizen Atlas, Hugging Face dataset `lombardata/seatizen_atlas_image_dataset`, with label mapping checked against original annotation metadata. See Notebook 00 for the download and filtering workflow. Confirm the dataset revision, citations and terms before publishing derived data.
+Final V4 manifest contains 18,292 images. Class order is Dead, Bleached, Healthy, Non-Coral.
 
-## Recorded V3 counts
+| Class | Train | Validation | Calibration | Reference test |
+|---|---:|---:|---:|---:|
+| Dead | 1651 | 162 | 89 | 350 |
+| Bleached | 1973 | 260 | 152 | 341 |
+| Healthy | 7345 | 941 | 520 | 1424 |
+| Non-Coral | 2250 | 264 | 150 | 420 |
+| Total | 13219 | 1627 | 911 | 2535 |
 
-| Stage | Images |
-|---|---:|
-| Original audit | 43,228 |
-| Conflicting label entries excluded | 25,109 |
-| Further duplicate entries removed | 276 |
-| Clean original dataset | 17,843 |
-| Additional candidates | 1,528 |
-| Transfer archive | 19,371 |
-| Human-verified additions used for training | 141 |
-| Final dataset | 17,984 |
+V3 data cleaning addressed exact duplicates and conflicting labels; V4 screened training images and added reviewed NOAA examples. NOAA coral labels are proxies, not clinical or expert confirmation of health. Recorded cross-split group overlap was zero; this does not prove absence of every near duplicate or site overlap. The reference test was previously used in project evaluations and is not a new independent holdout.
 
-The auxiliary screening gate did not pass: the check set contained only two confirmed coral examples, below the required five. No pseudo-labels were used. Additional accepted samples were assigned to training only.
+Private Kaggle inputs used by notebook 08:
+- CoralScan AI V3 Dataset
+- CoralScan AI V4 Final Dataset (manifest plus additional NOAA images; requires V3)
+- CoralScan AI V4 Model Checkpoint
+- CoralScan V4 Diagnostic Dataset (188 images; evaluation only in notebook 08)
 
-| Class | Train | Validation | Test |
-|---|---:|---:|---:|
-| Dead | 1,679 | 251 | 350 |
-| Bleached | 1,906 | 360 | 341 |
-| Healthy | 7,223 | 1,366 | 1,424 |
-| Non-Coral | 2,250 | 414 | 420 |
-| Total | 13,058 | 2,391 | 2,535 |
-
-Related source crops, exact hashes and near dHashes are grouped before splitting. Unknown original source IDs and residual label uncertainty limit the assurance against leakage. The locked test set contains original images only, not the new Seatizen candidates. The independent external test has not been run.
+The 188-image diagnostic set and Coralscapes source evaluation are distinct from the reference test. Coralscapes was also explored in V4.2; it is not included in the selected V4 training set. Site identity and expert label verification remain limitations. Raw images and private manifests are not redistributed in this package; verify source licenses before sharing.

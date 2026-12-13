@@ -217,7 +217,10 @@ fun CameraScreen(
         }
 
         Text(
-            "Posisikan karang di tengah, jaga fokus dan cahaya.",
+            if (photo == null)
+                "Fokuskan satu koloni karang dari jarak dekat. Pastikan cahaya cukup dan foto tidak buram."
+            else
+                "Pastikan satu koloni terlihat jelas, tidak buram, dan minim objek lain sebelum analisis.",
             Modifier
                 .padding(horizontal = 31.dp)
                 .fillMaxWidth()

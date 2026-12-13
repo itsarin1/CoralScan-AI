@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.coralscan.ai.ui.scan.loadBitmap
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
+
 import kotlinx.coroutines.withContext
 
 private val Mint = Color(0xFF7FE0D0)
@@ -49,15 +49,11 @@ fun AnalyzingScreen(
         }
     }
 
-    val finish by rememberUpdatedState(onFinished)
+
 
     BackHandler(onBack = onCancel)
 
-    // Simulasi. Nanti diganti proses model LiteRT.
-    LaunchedEffect(photo) {
-        delay(3000)
-        finish()
-    }
+    // Durasi analisis mengikuti proses inferensi CNN.
 
     val transition = rememberInfiniteTransition(label = "analisis")
 
