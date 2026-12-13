@@ -58,8 +58,8 @@ private data class WorkStep(
 private val Steps = listOf(
     WorkStep("Input Foto", "Kamera atau galeri", R.drawable.ic_kamera, Color(0xFF3FC1B5)),
     WorkStep("Preprocessing", "Foto disiapkan untuk model", R.drawable.ic_nav_pindai, Color(0xFFF6B26B)),
-    WorkStep("ResNet50", "CNN mengenali pola visual", R.drawable.ic_res_net_50, Color(0xFFC9B3E6)),
-    WorkStep("Hasil Klasifikasi", "Probabilitas tiga kelas", R.drawable.ic_simpan, Color(0xFFF28B7B))
+    WorkStep("EfficientNetV2B0 V4", "CNN mengenali pola visual", R.drawable.ic_nav_pindai, Color(0xFFC9B3E6)),
+    WorkStep("Hasil Klasifikasi", "Skor prediksi empat kelas", R.drawable.ic_simpan, Color(0xFFF28B7B))
 )
 
 @Composable
@@ -137,9 +137,9 @@ fun AboutScreen(
 
             Spacer(Modifier.height(24.dp))
 
-            // ---------- TIGA KATEGORI ----------
+            // ---------- EMPAT KATEGORI ----------
             Text(
-                text = "Tiga Kategori",
+                text = "Empat Kategori",
                 modifier = Modifier.fillMaxWidth(),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
@@ -153,21 +153,35 @@ fun AboutScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 CategoryBox(
-                    label = "Sehat",
+                    label = "Sehat (Healthy)",
                     iconRes = R.drawable.ic_sehat,
                     background = resultTheme(CoralClass.SEHAT).background,
                     modifier = Modifier.weight(1f)
                 )
                 CategoryBox(
-                    label = "Memutih",
+                    label = "Memutih (Bleached)",
                     iconRes = R.drawable.ic_memutih,
                     background = resultTheme(CoralClass.MEMUTIH).background,
                     modifier = Modifier.weight(1f)
                 )
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 CategoryBox(
-                    label = "Mati",
+                    label = "Mati (Dead)",
                     iconRes = R.drawable.ic_mati,
                     background = resultTheme(CoralClass.MATI).background,
+                    modifier = Modifier.weight(1f)
+                )
+                CategoryBox(
+                    label = "Bukan Karang (Non-Coral)",
+                    iconRes = null,
+                    background = resultTheme(CoralClass.BUKAN_KARANG).background,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -186,12 +200,39 @@ fun AboutScreen(
             Spacer(Modifier.height(8.dp))
 
             Text(
-                text = "Machine Learning · CNN ResNet50 · Klasifikasi citra 3 kelas",
+                text = "EfficientNetV2B0 V4 · Convolutional Neural Network (CNN) · 4 kelas",
                 modifier = Modifier.fillMaxWidth(),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = TextPrimary
             )
+
+            Spacer(Modifier.height(16.dp))
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color.White, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ModelDetail("Format model", "TFLite FP16")
+                ModelDetail("Input", "224 × 224 RGB")
+                ModelDetail("Ukuran model", "11,63 MiB")
+                ModelDetail("Inferensi", "Offline / on-device")
+                Spacer(Modifier.height(4.dp))
+                Text("Evaluasi Model", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = DeepOcean)
+                ModelDetail("Internal reference test accuracy", "87,34%")
+                ModelDetail("Macro F1", "84,65%")
+                ModelDetail("External diagnostic accuracy", "76,06%")
+                ModelDetail("Keras–TFLite prediction agreement (140 gambar)", "100%")
+                Text(
+                    text = "Metrik evaluasi bukan jaminan ketepatan setiap prediksi. Jika hasil tidak pasti, gunakan foto lain yang lebih jelas.",
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    color = TextSecondary
+                )
+            }
 
             Spacer(Modifier.height(16.dp))
 
@@ -306,7 +347,7 @@ private fun StepRow(step: WorkStep, isLast: Boolean) {
 @Composable
 private fun CategoryBox(
     label: String,
-    iconRes: Int,
+    iconRes: Int?,
     background: Color,
     modifier: Modifier = Modifier
 ) {
@@ -317,17 +358,33 @@ private fun CategoryBox(
             .padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Image(
-            painter = painterResource(iconRes),
-            contentDescription = null,
-            modifier = Modifier.size(36.dp)
-        )
+        if (iconRes != null) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(36.dp)
+            )
+        } else {
+            Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                Text("?", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = DeepOcean)
+            }
+        }
         Spacer(Modifier.height(10.dp))
         Text(
             text = label,
+            modifier = Modifier.padding(horizontal = 6.dp),
+            textAlign = TextAlign.Center,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             color = DeepOcean
         )
+    }
+}
+
+@Composable
+private fun ModelDetail(label: String, value: String) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(label, fontSize = 11.sp, color = TextSecondary)
+        Text(value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
     }
 }

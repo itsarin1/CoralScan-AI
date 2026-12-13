@@ -38,8 +38,17 @@ private val HandleColor = Color(0xFFA5BDBB)
 private val TitleColor = Color(0xFF073B4C)
 private val BodyColor = Color(0xFF3F5A63)
 private val CloseColor = Color(0xFFE3F1ED)
-private val CameraColors = listOf(Color(0xFF077A87), Color(0xFF073E4F))
-private val GalleryColors = listOf(Color(0xFFEEB775), Color(0xFF13424E))
+private val TipAccent = Color(0xFF077A87)
+
+private val CameraColors = listOf(
+    Color(0xFF077A87),
+    Color(0xFF073E4F)
+)
+
+private val GalleryColors = listOf(
+    Color(0xFFEEB775),
+    Color(0xFF13424E)
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,13 +57,18 @@ fun ScanSourceSheet(
     onCameraClick: () -> Unit,
     onGalleryClick: () -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true
+    )
     val scope = rememberCoroutineScope()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = RoundedCornerShape(
+            topStart = 28.dp,
+            topEnd = 28.dp
+        ),
         containerColor = SheetColor,
         scrimColor = Color.Black.copy(alpha = 0.4f),
         dragHandle = {
@@ -71,30 +85,48 @@ fun ScanSourceSheet(
             Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(start = 22.dp, end = 22.dp, bottom = 72.dp)
+                .padding(
+                    start = 22.dp,
+                    end = 22.dp,
+                    bottom = 32.dp
+                )
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
-                    "Mulai Pemindaian",
+                    text = "Mulai Pemindaian",
                     modifier = Modifier.weight(1f),
                     color = TitleColor,
                     fontSize = 22.sp,
                     lineHeight = 28.sp,
                     fontWeight = FontWeight.Bold
                 )
+
                 CloseButton {
-                    scope.launch { sheetState.hide() }
-                        .invokeOnCompletion { if (!sheetState.isVisible) onDismiss() }
+                    scope.launch {
+                        sheetState.hide()
+                    }.invokeOnCompletion {
+                        if (!sheetState.isVisible) onDismiss()
+                    }
                 }
             }
+
             Spacer(Modifier.height(4.dp))
+
             Text(
-                "Pilih sumber foto terumbu karang yang ingin dianalisis.",
+                text = "Pilih sumber foto terumbu karang yang ingin dianalisis.",
                 color = BodyColor,
                 fontSize = 12.sp,
                 lineHeight = 17.sp
             )
+
             Spacer(Modifier.height(20.dp))
+
+            ScanTipsCard()
+
+            Spacer(Modifier.height(20.dp))
+
             SourceCard(
                 icon = R.drawable.ic_kamera,
                 title = "Ambil Foto dengan Kamera",
@@ -102,7 +134,9 @@ fun ScanSourceSheet(
                 colors = CameraColors,
                 onClick = onCameraClick
             )
+
             Spacer(Modifier.height(14.dp))
+
             SourceCard(
                 icon = R.drawable.ic_gallery,
                 title = "Pilih dari Galeri",
@@ -115,20 +149,123 @@ fun ScanSourceSheet(
 }
 
 @Composable
-private fun CloseButton(onClick: () -> Unit) {
+private fun ScanTipsCard() {
+
+    val tips = listOf(
+        "Fokuskan foto pada satu koloni karang.",
+        "Ambil gambar dari jarak yang cukup dekat tanpa menyentuh karang.",
+        "Pastikan pencahayaan memadai dan gambar tidak buram.",
+        "Hindari terlalu banyak objek lain dalam satu foto."
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                CloseColor,
+                RoundedCornerShape(16.dp)
+            )
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                painter = painterResource(
+                    R.drawable.ic_nav_pindai
+                ),
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                colorFilter = ColorFilter.tint(TipAccent)
+            )
+
+            Spacer(Modifier.width(10.dp))
+
+            Text(
+                text = "Tips Pemindaian Karang",
+                color = TitleColor,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        tips.forEach { tip ->
+            Row(
+                verticalAlignment = Alignment.Top
+            ) {
+                Box(
+                    modifier = Modifier
+                        .padding(top = 6.dp)
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(TipAccent)
+                )
+
+                Spacer(Modifier.width(10.dp))
+
+                Text(
+                    text = tip,
+                    modifier = Modifier.weight(1f),
+                    color = BodyColor,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp
+                )
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(
+                    HandleColor.copy(alpha = 0.5f)
+                )
+        )
+
+        Text(
+            text = "Hasil klasifikasi merupakan prediksi AI dan bukan diagnosis biologis yang pasti.",
+            color = BodyColor,
+            fontSize = 11.sp,
+            lineHeight = 17.sp
+        )
+    }
+}
+
+@Composable
+private fun CloseButton(
+    onClick: () -> Unit
+) {
     Box(
         Modifier
             .size(40.dp)
             .clip(CircleShape)
             .background(CloseColor)
             .clickable(onClick = onClick)
-            .semantics { contentDescription = "Tutup" },
+            .semantics {
+                contentDescription = "Tutup"
+            },
         contentAlignment = Alignment.Center
     ) {
         Canvas(Modifier.size(11.dp)) {
             val stroke = 1.8.dp.toPx()
-            drawLine(TitleColor, Offset.Zero, Offset(size.width, size.height), stroke, StrokeCap.Round)
-            drawLine(TitleColor, Offset(size.width, 0f), Offset(0f, size.height), stroke, StrokeCap.Round)
+
+            drawLine(
+                TitleColor,
+                Offset.Zero,
+                Offset(size.width, size.height),
+                stroke,
+                StrokeCap.Round
+            )
+
+            drawLine(
+                TitleColor,
+                Offset(size.width, 0f),
+                Offset(0f, size.height),
+                stroke,
+                StrokeCap.Round
+            )
         }
     }
 }
@@ -140,7 +277,6 @@ private fun SourceCard(
     subtitle: String,
     colors: List<Color>,
     onClick: () -> Unit,
-    // Isi dengan hiasan ranting karang setelah di-export dari Figma
     @DrawableRes decoration: Int? = null
 ) {
     Box(
@@ -148,12 +284,14 @@ private fun SourceCard(
             .fillMaxWidth()
             .heightIn(min = 108.dp)
             .clip(RoundedCornerShape(18.dp))
-            .background(Brush.verticalGradient(colors))
+            .background(
+                Brush.verticalGradient(colors)
+            )
             .clickable(onClick = onClick)
     ) {
         if (decoration != null) {
             Image(
-                painterResource(decoration),
+                painter = painterResource(decoration),
                 contentDescription = null,
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
@@ -162,16 +300,35 @@ private fun SourceCard(
                 alpha = 0.35f
             )
         }
-        Column(Modifier.align(Alignment.BottomStart).padding(18.dp)) {
+
+        Column(
+            Modifier
+                .align(Alignment.BottomStart)
+                .padding(18.dp)
+        ) {
             Image(
-                painterResource(icon),
+                painter = painterResource(icon),
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
                 colorFilter = ColorFilter.tint(Color.White)
             )
+
             Spacer(Modifier.height(10.dp))
-            Text(title, color = Color.White, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
-            Text(subtitle, color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp, lineHeight = 15.sp)
+
+            Text(
+                text = title,
+                color = Color.White,
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                text = subtitle,
+                color = Color.White.copy(alpha = 0.85f),
+                fontSize = 11.sp,
+                lineHeight = 15.sp
+            )
         }
     }
 }
