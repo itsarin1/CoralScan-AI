@@ -1,0 +1,36 @@
+{
+  "selected_model": "V4",
+  "test_images": 2535,
+  "raw": {
+    "threshold": 0.0,
+    "coverage": 1.0,
+    "overall_accuracy": 0.8733727810650888,
+    "accepted_accuracy": 0.8733727810650888,
+    "macro_f1": 0.8464562129796193,
+    "coral_accuracy": 0.8501182033096927,
+    "noncoral_far": 0.009523809523809525,
+    "uncertain_count": 0,
+    "wrong_accepted": 321,
+    "recall_Dead": 0.7371428571428571,
+    "recall_Bleached": 0.7624633431085044,
+    "recall_Healthy": 0.898876404494382,
+    "recall_Non-Coral": 0.9904761904761905
+  },
+  "frozen_policy": {
+    "threshold": 0.42,
+    "coverage": 0.9901380670611439,
+    "overall_accuracy": 0.8698224852071006,
+    "accepted_accuracy": 0.8784860557768924,
+    "macro_f1": 0.8469497082474193,
+    "coral_accuracy": 0.8458628841607565,
+    "noncoral_far": 0.007142857142857143,
+    "uncertain_count": 25,
+    "wrong_accepted": 305,
+    "recall_Dead": 0.7257142857142858,
+    "recall_Bleached": 0.7595307917888563,
+    "recall_Healthy": 0.8960674157303371,
+    "recall_Non-Coral": 0.9904761904761905
+  },
+  "test_used_for_retuning": false,
+  "new_independent_holdout": false
+}

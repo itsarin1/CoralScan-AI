@@ -1,0 +1,31 @@
+{
+  "selected_model": "V4",
+  "architecture": "EfficientNetV2B0 CNN",
+  "checkpoint": "Kaggle artifact: EfficientNetV2B0_finetune_best.keras",
+  "checkpoint_sha256": "691b17d10d89c0b990a73ac70f7b5d6a916c05bcb08a21663fc02222c022e4bb",
+  "policy": {
+    "temperature": 0.9830675192762601,
+    "threshold": 0.42,
+    "status": "ALL_CONSTRAINTS_MET",
+    "raw_nll": 0.3570531756969683,
+    "calibrated_nll": 0.3569975425428778,
+    "calibration_metrics": {
+      "threshold": 0.42,
+      "coverage": 0.9934138309549945,
+      "overall_accuracy": 0.8737650933040615,
+      "accepted_accuracy": 0.8795580110497238,
+      "macro_f1": 0.8465821712105502,
+      "coral_accuracy": 0.8501971090670171,
+      "noncoral_far": 0.0,
+      "uncertain_count": 6,
+      "wrong_accepted": 109,
+      "recall_Dead": 0.8202247191011236,
+      "recall_Bleached": 0.7105263157894737,
+      "recall_Healthy": 0.8961538461538462,
+      "recall_Non-Coral": 0.9933333333333333
+    },
+    "frozen": true
+  },
+  "selection_frozen": true,
+  "independent_external_test_complete": false
+}

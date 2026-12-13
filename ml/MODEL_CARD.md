@@ -1,34 +1,19 @@
-# Model card — CoralScan AI V3
+# Model card — V4 EfficientNetV2B0
 
-**Status:** Android deployment candidate.
-
-## Model and inference contract
-
-- Fine-tuned ResNet50, ImageNet initialization, FP16 weight export (44.88 MiB).
-- Input: `[1, 224, 224, 3]`, RGB float32, pixels 0–255, bilinear resize. Model preprocessing is embedded. Do not divide by 255 or apply ResNet preprocessing a second time.
-- Output: `[1, 4]`, float32 softmax. Class order: Dead, Bleached, Healthy, Non-Coral.
-- Accept the argmax class if its score is at least 0.73; otherwise return Uncertain. Uncertain is a rejection decision, not a fifth trained class.
-
-## Internal evaluation
+Selected CNN for academic Android prototype. Four image-level classes: Dead, Bleached, Healthy, Non-Coral. Uncertain is an abstention decision, not a trained class.
 
 | Metric | Result |
 |---|---:|
-| Test images | 2,535 |
-| Raw accuracy | 87.89% |
-| Macro F1 (raw) | 85.33% |
-| Accepted accuracy | 91.08% |
-| Coverage | 89.82% |
-| Overall correct rate | 81.81% |
-| False acceptance (Non-Coral accepted as coral) | 0.00% |
-| False rejection (coral accepted as Non-Coral) | 0.47% |
-| Keras/TFLite argmax agreement | 100% |
+| Validation accuracy / macro F1 | 85.00% / 80.73% |
+| Reference test raw accuracy / macro F1 (2535) | 87.34% / 84.65% |
+| Reference test policy accuracy / coverage | 86.98% / 99.01% |
+| External diagnostic raw accuracy / macro F1 (188) | 76.06% / 69.54% |
+| External diagnostic policy accuracy / coverage | 74.47% / 96.81% |
+| External diagnostic policy non-coral false acceptance | 18.10% |
+| Coralscapes source test raw accuracy / macro F1 (300) | 57.67% / 42.79% |
+| Keras/TFLite decision agreement (140) | 100% |
+| TFLite size | 11.63 MiB |
 
-Threshold 0.73 was selected on validation at a target coverage of at least 90%. Test coverage is measured separately. The false rejection definition excludes Uncertain. Of 420 internal Non-Coral test images, 416 were accepted as Non-Coral and 4 rejected as Uncertain. No accepted coral prediction occurred for those 420 images. This is not a guarantee for unseen objects.
+External diagnostic gates passed 2/7. Coralscapes source test gates passed 2/7. Dead recall on the latter was 3.57% raw. Generalization is insufficient for reliable field assessment. Labels describe predicted image categories, not percent coral health; confidence is not guaranteed correctness. No new independent external holdout was evaluated in notebook 08. The reference and diagnostic datasets have been used in earlier experiments.
 
-## Limitations
-
-The network classifies whole images; it does not localize objects or identify people, fish or sand as separate classes. Photos of people may be Non-Coral or Uncertain, but confident wrong coral predictions remain possible. The confidence threshold is not a calibrated out-of-distribution detector. Dead and Bleached are more challenging than Non-Coral in the recorded test. The source labels are not independently expert-verified. V2 and V3 use different test splits, so their reported scores are not a controlled head-to-head comparison.
-
-## Release checks
-
-Independent test images (including sand, rocks, algae, people and ordinary non-underwater objects), Android preprocessing parity, model hash verification, on-device inference latency and end-to-end UI behavior remain to be checked. Compare lighter CNN candidates on validation-side deployment metrics if ResNet50 is too slow. Do not tune using the locked external test.
+Input RGB float32 NHWC `[1,224,224,3]`, pixel range 0–255, bilinear resize, normalization embedded. Output four probabilities. Temperature 0.9830675192762601, threshold 0.42. TFLite FP16 weights, float32 I/O. CPU parity test is not Android device parity; runtime testing remains pending. See [configuration](deployment/model_config.json) and [results](evaluation/final/final_summary.json).
